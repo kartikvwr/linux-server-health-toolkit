@@ -1,0 +1,4 @@
+# Linux user crontab. Adjust the path to your own clone.
+# Check every five minutes. The Python runner updates the daily report and rotates logs.
+# Only errors go to cron mail. No system service or root privileges required.
+*/5 * * * * cd "$HOME/linux-server-health-toolkit" && /usr/bin/python3 monitor.py --config config.local.json >/dev/null

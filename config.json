@@ -1,0 +1,12 @@
+{
+  "disks": ["/"],
+  "services": {
+    "app": "http://127.0.0.1:8000/"
+  },
+  "thresholds": {
+    "disk":   {"warn": 80, "critical": 95},
+    "memory": {"warn": 85, "critical": 95},
+    "swap":   {"warn": 50, "critical": 95}
+  },
+  "retention_days": 7
+}
