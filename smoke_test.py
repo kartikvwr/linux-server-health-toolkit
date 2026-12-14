@@ -40,10 +40,11 @@ def verify(stage, url, expected_exit, expected_http):
     print(f"\n{stage} (exit {run.returncode})")
     print(run.stdout, end="")
     lines = run.stdout.splitlines()
-    if (run.returncode != expected_exit or len(lines) != 3
+    if (run.returncode != expected_exit or len(lines) != 4
             or not lines[0].startswith("OK disk / ")
             or not lines[1].startswith("OK memory ")
-            or lines[2] != expected_http):
+            or not lines[2].startswith("OK swap ")
+            or not lines[3].startswith(expected_http)):
         raise SystemExit(f"FAIL: expected exit {expected_exit} and {expected_http}\n{run.stderr}")
 
 
@@ -51,10 +52,10 @@ def main():
     with fixture() as port:
         url = f"http://127.0.0.1:{port}/health"
         print(f"Testing {url}")
-        verify("1. Healthy", url, 0, "OK HTTP 200")
-    verify("2. Stopped", url, 2, "DOWN HTTP connection failed (curl 7)")
+        verify("1. Healthy", url, 0, "OK HTTP app 200 in ")
+    verify("2. Stopped", url, 2, "DOWN HTTP app connection failed (curl 7)")
     with fixture(port):
-        verify("3. Recovered", url, 0, "OK HTTP 200")
+        verify("3. Recovered", url, 0, "OK HTTP app 200 in ")
     print("\nPASS: healthy -> stopped -> recovered")
 
 
